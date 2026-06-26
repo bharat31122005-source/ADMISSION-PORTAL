@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex University | Admission Portal</title>
+    <meta name="description" content="Explore courses, track your application, and manage admissions at Apex University. Premium Admission Portal.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Global Navigation -->
+    <header class="main-header glass">
+        <div class="header-container">
+            <a href="#" class="logo" id="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                    <path d="M8 22V10L16 6L24 10V22M16 6V26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 14H20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>APEX UNIVERSITY</span>
+            </a>
+            <nav class="nav-links" id="main-nav">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <!-- Sun icon -->
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <!-- Moon icon -->
+                    <svg class="moon-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <div class="user-profile-menu hidden" id="user-menu">
+                    <span class="user-avatar" id="avatar-letters">JD</span>
+                    <div class="user-dropdown glass">
+                        <p class="dropdown-user-name" id="dropdown-user-name">John Doe</p>
+                        <p class="dropdown-user-email" id="dropdown-user-email">john.doe@gmail.com</p>
+                        <hr>
+                        <button id="btn-dropdown-dashboard" class="dropdown-btn">Dashboard</button>
+                        <button id="btn-dropdown-admin" class="dropdown-btn hidden">Admin Portal</button>
+                        <button id="btn-dropdown-logout" class="dropdown-btn text-danger">Logout</button>
+                    </div>
+                </div>
+                <button id="btn-open-login" class="btn btn-primary btn-sm">Portal Login</button>
+                <button id="btn-view-toggle" class="btn btn-secondary btn-sm hidden-mobile">Demo: Switch Role</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container for View Management -->
+    <main class="app-container">
+        
+        <!-- SECTION 1: PUBLIC LANDING PAGE -->
+        <div id="view-landing" class="app-view active">
+            <!-- Hero Section -->
+            <section id="hero" class="hero-section">
+                <div class="hero-bg-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                </div>
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <div class="badge">Admissions Open 2026-27</div>
+                        <h1>Shape Your Future at <span class="gradient-text">Apex University</span></h1>
+                        <p class="lead">Empowering minds, driving innovation, and cultivating excellence. Step into a world-class academic environment and claim your spot today.</p>
+                        <div class="hero-ctas">
+                            <button id="hero-btn-apply" class="btn btn-primary btn-lg">Apply Online Now</button>
+                            <a href="#courses" class="btn btn-outline btn-lg">Explore Programs</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-num">Top 1%</span>
+                                <span class="stat-lbl">Global Ranking</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-num">50+</span>
+                                <span class="stat-lbl">Expert Programs</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-num">95%</span>
+                                <span class="stat-lbl">Placement Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card glass animated-float">
+                            <div class="card-header-bar">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="card-inner">
+                                <div class="card-portal-preview">
+                                    <div class="preview-item">
+                                        <div class="preview-icon grad-1">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                        </div>
+                                        <div class="preview-details">
+                                            <h4>Easy Online Form</h4>
+                                            <p>Fill application in 4 simple steps</p>
+                                        </div>
+                                    </div>
+                                    <div class="preview-item">
+                                        <div class="preview-icon grad-2">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                        </div>
+                                        <div class="preview-details">
+                                            <h4>Live Tracking</h4>
+                                            <p>Real-time status updates</p>
+                                        </div>
+                                    </div>
+                                    <div class="preview-item">
+                                        <div class="preview-icon grad-3">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                        </div>
+                                        <div class="preview-details">
+                                            <h4>Secure Pay</h4>
+                                            <p>Integrated payment gateway</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Explorer Section -->
+            <section id="courses" class="section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-subtitle">Academic Opportunities</span>
+                        <h2>Explore Our Premier Programs</h2>
+                        <p>Select from our industry-focused domains designed to prepare you for global careers.</p>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-wrapper">
+                        <div class="filter-buttons" id="course-filters">
+                            <button class="filter-btn active" data-filter="all">All Programs</button>
+                            <button class="filter-btn" data-filter="Engineering">Engineering</button>
+                            <button class="filter-btn" data-filter="Management">Management</button>
+                            <button class="filter-btn" data-filter="Design">Design</button>
+                            <button class="filter-btn" data-filter="Science">Applied Science</button>
+                        </div>
+                        <div class="search-box glass">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="course-search" placeholder="Search courses...">
+                        </div>
+                    </div>
+
+                    <!-- Courses Grid -->
+                    <div class="courses-grid" id="courses-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section id="timeline" class="section-padding bg-alt">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-subtitle">Process Map</span>
+                        <h2>Admission Timeline 2026</h2>
+                        <p>Keep track of important milestones to secure your registration on time.</p>
+                    </div>
+                    <div class="timeline-container" id="timeline-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section id="faq" class="section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-subtitle">Got Questions?</span>
+                        <h2>Frequently Asked Queries</h2>
+                        <p>Find quick answers regarding fee structure, eligibility criteria, and documents.</p>
+                    </div>
+                    <div class="faq-grid" id="faq-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Footer Section -->
+            <section class="admission-cta">
+                <div class="container">
+                    <div class="cta-card glass">
+                        <div class="cta-content">
+                            <h3>Ready to join the elite league?</h3>
+                            <p>Apply in less than 15 minutes. Applications are evaluated on a rolling basis.</p>
+                        </div>
+                        <button id="cta-btn-apply" class="btn btn-primary btn-lg">Start Application</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 2: STUDENT PORTAL VIEW (DASHBOARD & WIZARD) -->
+        <div id="view-student" class="app-view">
+            <div class="portal-layout">
+                <!-- Portal Sidebar -->
+                <aside class="portal-sidebar glass">
+                    <div class="sidebar-header">
+                        <span class="role-badge">Student Portal</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li>
+                            <button id="menu-student-dash" class="menu-item active">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                                <span>Dashboard</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button id="menu-student-apply" class="menu-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>Application Form</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button id="menu-student-pay" class="menu-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                <span>Fee Payment</span>
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="sidebar-footer">
+                        <div class="active-profile">
+                            <span class="user-avatar" id="sidebar-avatar">JD</span>
+                            <div class="profile-info">
+                                <h5 id="sidebar-name">John Doe</h5>
+                                <p id="sidebar-id">Reg ID: AP26001</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Portal Main Workspace -->
+                <main class="portal-main">
+                    <!-- Top Summary bar -->
+                    <div class="portal-top-bar glass">
+                        <h2 id="portal-title">My Admission Workspace</h2>
+                        <div class="top-bar-notifications" id="top-bar-notifications-trigger">
+                            <button class="icon-btn relative">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                                <span class="notification-badge hidden" id="notif-badge">0</span>
+                            </button>
+                            <!-- Notification Box -->
+                            <div class="notifications-dropdown glass hidden" id="notif-dropdown">
+                                <div class="notif-header">
+                                    <h4>Notifications</h4>
+                                    <button class="text-btn text-xs" id="btn-clear-notif">Clear All</button>
+                                </div>
+                                <div class="notif-list" id="notif-list-container">
+                                    <!-- Populated dynamically -->
+                                    <p class="empty-notif">No new announcements.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW: Student Dashboard Home -->
+                    <div id="sub-view-student-dashboard" class="sub-view active">
+                        <div class="welcome-banner glass">
+                            <h3>Welcome Back, <span id="banner-user-name">Applicant</span>!</h3>
+                            <p>Keep track of your admission procedures and deadlines. Ensure required files are verified.</p>
+                        </div>
+
+                        <!-- Application Status Stepper -->
+                        <div class="status-tracker-card glass">
+                            <h4>Application Lifecycle Status</h4>
+                            <div class="status-stepper" id="status-stepper">
+                                <div class="step" id="step-submitted">
+                                    <div class="step-icon">1</div>
+                                    <div class="step-details">
+                                        <p class="step-title">Submitted</p>
+                                        <p class="step-date" id="step-date-submitted">-</p>
+                                    </div>
+                                </div>
+                                <div class="step-connector" id="connector-1"></div>
+                                <div class="step" id="step-verified">
+                                    <div class="step-icon">2</div>
+                                    <div class="step-details">
+                                        <p class="step-title">Doc Verification</p>
+                                        <p class="step-date" id="step-date-verified">Pending</p>
+                                    </div>
+                                </div>
+                                <div class="step-connector" id="connector-2"></div>
+                                <div class="step" id="step-approved">
+                                    <div class="step-icon">3</div>
+                                    <div class="step-details">
+                                        <p class="step-title">Approved</p>
+                                        <p class="step-date" id="step-date-approved">Awaiting Doc</p>
+                                    </div>
+                                </div>
+                                <div class="step-connector" id="connector-3"></div>
+                                <div class="step" id="step-paid">
+                                    <div class="step-icon">4</div>
+                                    <div class="step-details">
+                                        <p class="step-title">Fee Paid</p>
+                                        <p class="step-date" id="step-date-paid">Unpaid</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid: Details and Action cards -->
+                        <div class="dashboard-grid">
+                            <!-- Left Card: Brief Application Details -->
+                            <div class="card glass" id="dash-application-summary">
+                                <h3>Application Summary</h3>
+                                <div class="summary-details-list" id="summary-details-list">
+                                    <!-- Dynamically updated if application exists -->
+                                    <div class="no-app-state">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                                        <p>You haven't submitted your admission application yet.</p>
+                                        <button class="btn btn-primary" id="btn-dash-start-apply">Start Application</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Card: File Verification Status & Downloads -->
+                            <div class="card glass">
+                                <h3>Documents Uploaded</h3>
+                                <div class="docs-status-list" id="dashboard-docs-list">
+                                    <p class="empty-docs-text">No documents submitted yet. Start your application form to upload.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW: Step Wizard Form -->
+                    <div id="sub-view-student-apply" class="sub-view">
+                        <div class="wizard-card glass">
+                            <!-- Form Steps Indicator -->
+                            <div class="wizard-steps-indicator">
+                                <div class="indicator-step active" data-step="1">1. Personal Info</div>
+                                <div class="indicator-step" data-step="2">2. Academic Record</div>
+                                <div class="indicator-step" data-step="3">3. Course Selection</div>
+                                <div class="indicator-step" data-step="4">4. File Upload</div>
+                            </div>
+
+                            <form id="admission-form">
+                                <!-- Step 1: Personal Info -->
+                                <div class="wizard-step-content active" id="wizard-step-1">
+                                    <h3>Personal Details</h3>
+                                    <p class="step-desc">Provide your contact and personal information. Ensure details match credentials.</p>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="applicant-fullname">Full Name *</label>
+                                            <input type="text" id="applicant-fullname" required placeholder="John Doe">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="applicant-email">Email Address *</label>
+                                            <input type="email" id="applicant-email" required placeholder="john.doe@gmail.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="applicant-phone">Phone Number *</label>
+                                            <input type="tel" id="applicant-phone" required placeholder="+1 123 456 7890">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="applicant-dob">Date of Birth *</label>
+                                            <input type="date" id="applicant-dob" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="applicant-gender">Gender *</label>
+                                            <select id="applicant-gender" required>
+                                                <option value="" disabled selected>Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="applicant-guardian">Guardian/Parent Name *</label>
+                                            <input type="text" id="applicant-guardian" required placeholder="Richard Doe">
+                                        </div>
+                                    </div>
+                                    <div class="wizard-buttons">
+                                        <button type="button" class="btn btn-secondary disabled" disabled>Previous</button>
+                                        <button type="button" class="btn btn-primary btn-next-step" data-current="1">Next Step</button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Academic Info -->
+                                <div class="wizard-step-content" id="wizard-step-2">
+                                    <h3>Academic Background</h3>
+                                    <p class="step-desc">Enter details of your high school and qualification exams.</p>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="acad-board">Education Board / University *</label>
+                                            <input type="text" id="acad-board" required placeholder="CBSE / IB / High School Board">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="acad-school">School / College Name *</label>
+                                            <input type="text" id="acad-school" required placeholder="Pinecrest Academy">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="acad-year">Year of Graduation *</label>
+                                            <select id="acad-year" required>
+                                                <option value="" disabled selected>Select Year</option>
+                                                <option value="2026">2026</option>
+                                                <option value="2025">2025</option>
+                                                <option value="2024">2024</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="acad-score-type">Score Format *</label>
+                                            <select id="acad-score-type" required>
+                                                <option value="Percentage">Percentage (%)</option>
+                                                <option value="GPA">GPA (Out of 4.0 or 10.0)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="acad-score">Acquired Score *</label>
+                                            <input type="number" step="0.01" id="acad-score" required placeholder="e.g. 92.5 or 3.8">
+                                        </div>
+                                    </div>
+                                    <div class="wizard-buttons">
+                                        <button type="button" class="btn btn-secondary btn-prev-step" data-current="2">Previous</button>
+                                        <button type="button" class="btn btn-primary btn-next-step" data-current="2">Next Step</button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Course Selection -->
+                                <div class="wizard-step-content" id="wizard-step-3">
+                                    <h3>Course & Department Choice</h3>
+                                    <p class="step-desc">Choose the course and specialization you'd like to apply for.</p>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="pref-department">Preferred Stream/Department *</label>
+                                            <select id="pref-department" required>
+                                                <option value="" disabled selected>Choose department</option>
+                                                <option value="Engineering">Engineering</option>
+                                                <option value="Management">Management</option>
+                                                <option value="Design">Design</option>
+                                                <option value="Science">Applied Science</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="pref-course">Preferred Course *</label>
+                                            <select id="pref-course" required disabled>
+                                                <option value="" disabled selected>Choose department first</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="wizard-buttons">
+                                        <button type="button" class="btn btn-secondary btn-prev-step" data-current="3">Previous</button>
+                                        <button type="button" class="btn btn-primary btn-next-step" data-current="3">Next Step</button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4: File Upload -->
+                                <div class="wizard-step-content" id="wizard-step-4">
+                                    <h3>Document Verification Upload</h3>
+                                    <p class="step-desc">Upload high-resolution scans of your credentials. File formats accepted: PDF, PNG, JPG (Max 5MB).</p>
+                                    
+                                    <div class="upload-dropzones-container">
+                                        <!-- Document 1: Marksheet -->
+                                        <div class="upload-box">
+                                            <h5>High School Transcript / Marksheet *</h5>
+                                            <div class="drop-zone" id="dz-marksheet">
+                                                <input type="file" id="file-marksheet" class="file-input" accept=".pdf,.png,.jpg,.jpeg">
+                                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                                <p class="drop-text">Drag file here or <span class="highlight">browse</span></p>
+                                                <p class="file-info-name"></p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Document 2: Photo ID -->
+                                        <div class="upload-box">
+                                            <h5>Passport / Identity Proof *</h5>
+                                            <div class="drop-zone" id="dz-idproof">
+                                                <input type="file" id="file-idproof" class="file-input" accept=".pdf,.png,.jpg,.jpeg">
+                                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                                <p class="drop-text">Drag file here or <span class="highlight">browse</span></p>
+                                                <p class="file-info-name"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="wizard-buttons">
+                                        <button type="button" class="btn btn-secondary btn-prev-step" data-current="4">Previous</button>
+                                        <button type="submit" class="btn btn-success" id="btn-submit-admission">Submit Application</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW: Fee Payment Portal -->
+                    <div id="sub-view-student-pay" class="sub-view">
+                        <div class="payment-card-layout">
+                            <!-- Left: Invoice summary -->
+                            <div class="card glass bill-summary-card">
+                                <h3>Invoice Details</h3>
+                                <hr>
+                                <div class="invoice-row">
+                                    <span>Registration ID:</span>
+                                    <strong id="invoice-reg-id">AP26001</strong>
+                                </div>
+                                <div class="invoice-row">
+                                    <span>Program Applied:</span>
+                                    <strong id="invoice-program">B.Tech - Computer Science</strong>
+                                </div>
+                                <div class="invoice-row">
+                                    <span>Academic Tuition:</span>
+                                    <span id="invoice-tuition">$12,500 / sem</span>
+                                </div>
+                                <div class="invoice-row">
+                                    <span>Registration Processing Fee:</span>
+                                    <span>$150 (One-time)</span>
+                                </div>
+                                <hr>
+                                <div class="invoice-row total-row">
+                                    <span>Amount Payable Now:</span>
+                                    <strong id="invoice-total">$150.00</strong>
+                                </div>
+                                <p class="payment-note-text">Note: Pay the initial registration fee of $150 to lock your admission seat and generate your enrollment roll number.</p>
+                            </div>
+
+                            <!-- Right: Credit Card Payment Form -->
+                            <div class="card glass payment-form-card">
+                                <h3>Payment Details</h3>
+                                <div class="payment-status-message hidden" id="pay-status-message">
+                                    <!-- Populated by JavaScript on success -->
+                                </div>
+                                <form id="payment-form">
+                                    <div class="form-group">
+                                        <label for="card-name">Cardholder Name</label>
+                                        <input type="text" id="card-name" required placeholder="John Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="card-num">Card Number</label>
+                                        <input type="text" id="card-num" required placeholder="4111 2222 3333 4444" maxlength="19">
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="card-exp">Expiry Date</label>
+                                            <input type="text" id="card-exp" required placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="card-cvv">CVV</label>
+                                            <input type="password" id="card-cvv" required placeholder="***" maxlength="4">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-success btn-block" id="btn-pay-now">
+                                        <span>Authorize & Pay $150.00</span>
+                                        <div class="spinner hidden" id="pay-spinner"></div>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- SECTION 3: ADMINISTRATIVE PORTAL VIEW -->
+        <div id="view-admin" class="app-view">
+            <div class="portal-layout">
+                <!-- Portal Sidebar -->
+                <aside class="portal-sidebar glass">
+                    <div class="sidebar-header">
+                        <span class="role-badge badge-admin">Admin Portal</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li>
+                            <button class="menu-item active" id="menu-admin-dash">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3Z"/><path d="M21 9H3M21 15H3M12 3v18"/></svg>
+                                <span>Overview Metrics</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="menu-item" id="menu-admin-review">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>Review Submissions</span>
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="sidebar-footer">
+                        <div class="active-profile">
+                            <span class="user-avatar admin-avatar">AD</span>
+                            <div class="profile-info">
+                                <h5>Admissions Registrar</h5>
+                                <p>Staff Access</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Portal Main Workspace -->
+                <main class="portal-main">
+                    <div class="portal-top-bar glass">
+                        <h2>Registrar Dashboard</h2>
+                        <span class="live-indicator">
+                            <span class="indicator-dot blinking"></span>
+                            Live System
+                        </span>
+                    </div>
+
+                    <!-- SUB-VIEW: Admin Dashboard Home -->
+                    <div id="sub-view-admin-dashboard" class="sub-view active">
+                        <!-- Stat Summary Grid -->
+                        <div class="admin-stats-grid">
+                            <div class="stat-card glass">
+                                <div class="stat-card-details">
+                                    <p class="lbl">Total Applicants</p>
+                                    <h3 id="admin-stat-total">0</h3>
+                                </div>
+                                <div class="stat-card-visual grad-1">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                            </div>
+                            <div class="stat-card glass">
+                                <div class="stat-card-details">
+                                    <p class="lbl">Documents Verified</p>
+                                    <h3 id="admin-stat-verified">0</h3>
+                                </div>
+                                <div class="stat-card-visual grad-2">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                            </div>
+                            <div class="stat-card glass">
+                                <div class="stat-card-details">
+                                    <p class="lbl">Approved & Enrolled</p>
+                                    <h3 id="admin-stat-approved">0</h3>
+                                </div>
+                                <div class="stat-card-visual grad-3">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                </div>
+                            </div>
+                            <div class="stat-card glass">
+                                <div class="stat-card-details">
+                                    <p class="lbl">Total Fees Received</p>
+                                    <h3 id="admin-stat-fees">$0</h3>
+                                </div>
+                                <div class="stat-card-visual grad-4">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Graphical Charts Section -->
+                        <div class="charts-layout">
+                            <div class="chart-box glass">
+                                <h3>Applicants by Stream</h3>
+                                <div class="chart-visual-wrapper" id="stream-chart-container">
+                                    <!-- SVG chart dynamically drawn -->
+                                </div>
+                            </div>
+                            <div class="chart-box glass">
+                                <h3>Admissions Pipeline</h3>
+                                <div class="chart-visual-wrapper" id="pipeline-chart-container">
+                                    <!-- Funnel visual dynamically drawn -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW: Review Applicant Table -->
+                    <div id="sub-view-admin-review" class="sub-view">
+                        <div class="table-container-card glass">
+                            <!-- Filters Bar -->
+                            <div class="table-actions-header">
+                                <div class="table-search">
+                                    <input type="text" id="admin-search-input" placeholder="Search applicant name, email, stream...">
+                                </div>
+                                <div class="table-filters">
+                                    <select id="admin-filter-stream">
+                                        <option value="all">All Streams</option>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Management">Management</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Science">Applied Science</option>
+                                    </select>
+                                    <select id="admin-filter-status">
+                                        <option value="all">All Statuses</option>
+                                        <option value="Submitted">Submitted (Review Pending)</option>
+                                        <option value="Verified">Documents Verified</option>
+                                        <option value="Approved">Admission Approved</option>
+                                        <option value="Enrolled">Fees Paid / Enrolled</option>
+                                        <option value="Rejected">Rejected</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Table Wrapper -->
+                            <div class="responsive-table-wrapper">
+                                <table class="applicants-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reg ID</th>
+                                            <th>Applicant</th>
+                                            <th>Stream & Program</th>
+                                            <th>Academic Score</th>
+                                            <th>Application Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-applicants-tbody">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                                <div class="table-empty-state hidden" id="admin-table-empty">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                    <p>No matching applications found.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Drawer Panel for Registrar Applicant Actions -->
+    <div class="drawer-overlay hidden" id="admin-drawer-overlay"></div>
+    <div class="drawer glass hidden" id="admin-detail-drawer">
+        <div class="drawer-header">
+            <h3>Applicant Dossier</h3>
+            <button class="icon-btn" id="btn-close-drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="drawer-body" id="drawer-body-content">
+            <!-- Populated by JavaScript when user clicks details -->
+        </div>
+    </div>
+
+    <!-- AUTH MODAL SYSTEM (LOGIN / SIGN UP) -->
+    <div class="modal-overlay hidden" id="auth-modal-overlay">
+        <div class="auth-modal glass animated-scale">
+            <!-- Modal Header -->
+            <div class="auth-modal-header">
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" id="tab-login">Login</button>
+                    <button class="auth-tab-btn" id="tab-register">Sign Up</button>
+                </div>
+                <button class="close-btn" id="btn-close-auth-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="auth-modal-body">
+                <!-- Login panel -->
+                <div class="auth-form-panel active" id="panel-login">
+                    <form id="form-login">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" required placeholder="john.doe@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-footer-actions">
+                            <div class="remember-me">
+                                <input type="checkbox" id="login-remember">
+                                <label for="login-remember">Remember me</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Authenticate</button>
+                    </form>
+                    <div class="auth-demo-hint">
+                        <p><strong>Demo Accounts:</strong></p>
+                        <p>Student: <code>student@apex.edu</code> / password: <code>student</code></p>
+                        <p>Admin: <code>admin@apex.edu</code> / password: <code>admin</code></p>
+                    </div>
+                </div>
+
+                <!-- Registration panel -->
+                <div class="auth-form-panel" id="panel-register">
+                    <form id="form-register">
+                        <div class="form-group">
+                            <label for="reg-fullname">Full Name</label>
+                            <input type="text" id="reg-fullname" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="john.doe@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required placeholder="At least 6 characters">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Banner / Toast Notification System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Core App logic scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
